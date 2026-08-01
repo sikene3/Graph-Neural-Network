@@ -441,6 +441,17 @@ def main() -> None:
     st.title("Enterprise AML Investigation Center")
     st.caption("Graph Neural Network — Money Laundering Detection")
 
+    required_assets = [NODES_PATH, EDGES_PATH, MODEL_PATH, METRICS_PATH]
+    missing_assets = [path for path in required_assets if not path.exists()]
+    if missing_assets:
+        missing_list = "\n".join(f"- `{path.relative_to(PROJECT_ROOT)}`" for path in missing_assets)
+        st.error(
+            "Required generated artifacts are missing. Run `src/parse_aml_graph.py` "
+            "and `src/train_gnn.py` before launching the dashboard.\n\n"
+            f"Missing:\n{missing_list}"
+        )
+        st.stop()
+
     # --- Load assets ---
     with st.spinner("Loading model and data..."):
         model = load_model()
