@@ -41,9 +41,11 @@ from torchmetrics import (
 # Configuration
 # ---------------------------------------------------------------------------
 
-NODES_PATH   = Path("nodes_mapped.parquet")
-EDGES_PATH   = Path("edges_labeled.parquet")
-MODEL_PATH   = Path("aml_gnn_model.pth")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+GRAPH_DIR    = PROJECT_ROOT / "data" / "processed" / "graph"
+NODES_PATH   = GRAPH_DIR / "nodes_mapped.parquet"
+EDGES_PATH   = GRAPH_DIR / "edges_labeled.parquet"
+MODEL_PATH   = PROJECT_ROOT / "artifacts" / "aml_gnn_model.pth"
 
 # GNN architecture
 HIDDEN_DIM       = 64
@@ -454,6 +456,7 @@ def main() -> None:
     log.info("=" * 55)
 
     # --- Save model ---
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), MODEL_PATH)
     log.info("Model saved to %s", MODEL_PATH)
 

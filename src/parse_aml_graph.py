@@ -29,10 +29,13 @@ import pandas as pd
 # Configuration
 # ---------------------------------------------------------------------------
 
-CSV_PATH      = Path("HI-Small_Trans.csv")
-PATTERNS_PATH = Path("HI-Small_Patterns.txt")
-NODES_OUT     = Path("nodes_mapped.parquet")
-EDGES_OUT     = Path("edges_labeled.parquet")
+PROJECT_ROOT  = Path(__file__).resolve().parent.parent
+RAW_DIR       = PROJECT_ROOT / "data" / "raw"
+GRAPH_DIR     = PROJECT_ROOT / "data" / "processed" / "graph"
+CSV_PATH      = RAW_DIR / "HI-Small_Trans.csv"
+PATTERNS_PATH = RAW_DIR / "HI-Small_Patterns.txt"
+NODES_OUT     = GRAPH_DIR / "nodes_mapped.parquet"
+EDGES_OUT     = GRAPH_DIR / "edges_labeled.parquet"
 
 CHUNKSIZE     = 500_000          # rows per chunk — tune for your RAM
 LOG_INTERVAL  = 1_000_000        # rows between progress logs
@@ -291,6 +294,7 @@ def stream_and_save_edges(
 
 def main() -> None:
     log.info("=== IBM AML Graph Parser ===")
+    GRAPH_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Build pattern-key lookup set
     pattern_keys = build_pattern_label_set(PATTERNS_PATH)
